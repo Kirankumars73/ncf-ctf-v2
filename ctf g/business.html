@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSeek | Business Needs</title>
+    <link rel="stylesheet" href="theme.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        undefined: {
+                            100: '#e0f7fa',
+                            200: '#b2ebf2',
+                            300: '#80deea',
+                            400: '#4dd0e1',
+                            500: '#26c6da',
+                            600: '#00bcd4',
+                            700: '#00acc1',
+                            800: '#0097a7',
+                            900: '#00838f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .vanta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .secret-code {
+            font-family: monospace;
+            background-color: rgba(0, 188, 212, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.2rem;
+            border: 1px dashed rgba(0, 188, 212, 0.3);
+        }
+        .hidden-message {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            height: 0;
+            overflow: hidden;
+        }
+        .hidden-message.revealed {
+            opacity: 1;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="vanta-bg" id="vanta-bg"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script>
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x26c6da,
+            backgroundColor: 0x111827
+        })
+    </script>
+
+    <nav class="bg-gray-800 bg-opacity-80 backdrop-blur-sm border-b border-undefined-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="text-undefined-500 font-bold text-xl">CyberSeek</span>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="index.html" class="text-gray-300 hover:bg-undefined-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                            <a href="business.html" class="bg-undefined-900 text-white px-3 py-2 rounded-md text-sm font-medium">Business Needs</a>
+                            <a href="advantages.html" class="text-gray-300 hover:bg-undefined-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Advantages</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-4 flex items-center md:ml-6">
+                        <button id="theme-toggle" class="p-1 rounded-full text-undefined-400 hover:text-white focus:outline-none">
+                            <i data-feather="moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+                <span class="block text-undefined-500">Cybersecurity</span>
+                <span class="block">Business Requirements</span>
+            </h1>
+            <p class="mt-6 max-w-2xl mx-auto text-xl text-gray-300">
+                Essential cybersecurity measures every modern business should implement.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+            <div class="bg-gray-800 bg-opacity-70 backdrop-blur-sm rounded-lg p-6 shadow-lg border border-undefined-500">
+                <h3 class="text-xl font-bold text-white mb-4">Risk Assessment</h3>
+                <p class="text-gray-300 mb-4">
+                    Regular risk assessments help identify vulnerabilities before attackers exploit them.
+                </p>
+                <div class="hidden-message" id="secret1">
+                    <p class="text-undefined-400 text-sm mt-2">
+                        Security is about layers - look deeper than surface level.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-gray-800 bg-opacity-70 backdrop-blur-sm rounded-lg p-6 shadow-lg border border-undefined-500">
+                <h3 class="text-xl font-bold text-white mb-4">Incident Response</h3>
+                <p class="text-gray-300 mb-4">
+                    A well-defined incident response plan minimizes damage during security breaches.
+                </p>
+                <div class="hidden-message" id="secret2">
+                    <p class="text-undefined-400 text-sm mt-2">
+                        The flag isn't here, but the path is getting warmer.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 bg-opacity-70 backdrop-blur-sm rounded-lg p-6 shadow-lg border border-undefined-500 mb-8">
+            <h2 class="text-2xl font-bold text-undefined-500 mb-4">Compliance Standards</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-4 border border-undefined-500 rounded-lg">
+                    <h3 class="font-bold text-lg mb-2">GDPR</h3>
+                    <p class="text-gray-300 text-sm">Data protection regulation for EU citizens</p>
+                </div>
+                <div class="p-4 border border-undefined-500 rounded-lg">
+                    <h3 class="font-bold text-lg mb-2">HIPAA</h3>
+                    <p class="text-gray-300 text-sm">Healthcare information protection</p>
+                </div>
+                <div class="p-4 border border-undefined-500 rounded-lg">
+                    <h3 class="font-bold text-lg mb-2">PCI DSS</h3>
+                    <p class="text-gray-300 text-sm">Payment card industry standards</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="advantages.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-undefined-600 hover:bg-undefined-700 transition duration-150">
+                Discover Advantages
+                <i data-feather="arrow-right" class="ml-2 w-5 h-5"></i>
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 bg-opacity-80 backdrop-blur-sm border-t border-undefined-500 mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center">
+            <p id="footer-link" class="text-gray-300 text-sm cursor-pointer hover:text-undefined-400 transition">
+                © 2023 Kiran. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+
+        // Footer redirect
+        document.getElementById('footer-link').addEventListener('click', () => {
+            window.location.href = "last.html";
+        });
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html>

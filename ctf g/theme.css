@@ -1,0 +1,28 @@
+html.light-theme body,
+html.light-theme .bg-gray-900 {
+    background-color: #f4f8f8 !important;
+    color: #183037 !important;
+}
+
+html.light-theme .bg-gray-800 {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light-theme .text-gray-100,
+html.light-theme .bg-gray-800 .text-white {
+    color: #183037 !important;
+}
+
+html.light-theme .text-gray-300 {
+    color: #465a60 !important;
+}
+
+html.light-theme .border-gray-800,
+html.light-theme .border-gray-700 {
+    border-color: #cad7da !important;
+}
+
+html.light-theme .bg-undefined-900.text-white,
+html.light-theme .bg-undefined-600.text-white {
+    color: #ffffff !important;
+}

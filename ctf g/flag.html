@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flag Not Found | HackTheBytes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Share+Tech+Mono&display=swap');
+        .cyber-glitch {
+            animation: glitch 1s linear infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 #00ff9d, -2px 0 #ff00aa; }
+            25% { text-shadow: -2px 0 #00ff9d, 2px 0 #ff00aa; }
+            50% { text-shadow: 2px 0 #00f9ff, -2px 0 #ff9100; }
+            75% { text-shadow: -2px 0 #00f9ff, 2px 0 #ff9100; }
+            100% { text-shadow: 2px 0 #00ff9d, -2px 0 #ff00aa; }
+        }
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: rgba(0, 255, 157, 0.3);
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-black text-green-400 font-mono overflow-hidden" id="vanta-bg">
+    <div class="scan-line"></div>
+    <div class="container mx-auto px-4 h-screen flex flex-col justify-center items-center relative z-10">
+        <div class="w-full max-w-2xl p-8 border-2 border-green-400 rounded-lg bg-black bg-opacity-80 backdrop-blur-sm shadow-lg shadow-green-400/30">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold cyber-glitch mb-4" style="font-family: 'Major Mono Display', monospace;">
+                    SILENT_WHISPER
+                </h1>
+                <div class="flex justify-center mb-6">
+                    <div class="w-16 h-1 bg-green-400"></div>
+                </div>
+                <p class="text-xl md:text-2xl mb-6" style="font-family: 'Share Tech Mono', monospace;">
+                    <span class="text-red-400">DIG_DEEPER</span> BETWEEN_THE_LINES
+                </p>
+</div>
+            
+            <div class="mb-8 p-4 border border-green-400 rounded bg-black bg-opacity-50">
+                <div class="flex items-start">
+                    <i data-feather="alert-triangle" class="text-yellow-400 mr-3 mt-1"></i>
+                    <div>
+                <h3 class="text-lg font-bold mb-2">ORACLE_WHISPERS</h3>
+                <p class="text-green-300">
+                    Truth hides in plain sight, yet remains unseen:
+                    <span class="block mt-2 text-red-300">>_ What is visible is but an illusion</span>
+                    <span class="block text-red-300">>_ The answer lies where you least expect</span>
+                    <span class="block text-red-300">>_ Between 0 and 1, between the lines</span>
+                </p>
+</div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 mb-8">
+                <div class="text-center p-3 border border-green-400 rounded">
+                    <i data-feather="eye" class="mx-auto mb-2"></i>
+                    <p class="text-sm">VISUAL_INSPECT</p>
+                </div>
+                <div class="text-center p-3 border border-green-400 rounded">
+                    <i data-feather="code" class="mx-auto mb-2"></i>
+                    <p class="text-sm">SOURCE_ANALYSIS</p>
+                </div>
+                <div class="text-center p-3 border border-green-400 rounded">
+                    <i data-feather="search" class="mx-auto mb-2"></i>
+                    <p class="text-sm">DEEP_SCAN</p>
+                </div>
+            </div>
+            <div class="text-center p-4 border border-dashed border-green-400 rounded opacity-70">
+                <p class="typing-effect text-xs">The cipher reveals itself to those who listen...</p>
+            </div>
+</div>
+    </div>
+
+    <div class="absolute bottom-4 right-4 text-xs text-green-400 opacity-50">
+        SYSTEM_<span id="system-time"></span>
+    </div>
+
+    <script>
+        feather.replace();
+        document.getElementById('system-time').textContent = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+        
+        // Initialize Vanta.js background
+        VANTA.NET({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x00ff9d,
+            backgroundColor: 0x0,
+            points: 12.00,
+            maxDistance: 22.00
+        });
+        function decryptMessage() {
+            const phrases = [
+                "Look beyond what you see",
+                "The shadows hold the truth",
+                "Silence speaks louder than code",
+                "Between the lines of the unseen",
+                "The answer whispers in the void"
+            ];
+            const randomIndex = Math.floor(Math.random() * 5);
+            console.log(`[ORACLE]: ${phrases[randomIndex]}`);
+        }
+        
+        // Run the oracle when page loads
+        decryptMessage();
+// Terminal-like typing effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.typing-effect');
+            elements.forEach(el => {
+                const text = el.textContent;
+                el.textContent = '';
+                let i = 0;
+                const typing = setInterval(() => {
+                    if (i < text.length) {
+                        el.textContent += text.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(typing);
+                    }
+                }, 50);
+            });
+        });
+    </script>
+</body>
+</html>

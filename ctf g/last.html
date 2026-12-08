@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLock: The Mitnick Challenge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+        }
+        .glitch {
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ffff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0) } 10% { clip: rect(112px, 9999px, 76px, 0) } 20% { clip: rect(85px, 9999px, 77px, 0) } 30% { clip: rect(27px, 9999px, 97px, 0) } 40% { clip: rect(64px, 9999px, 98px, 0) } 50% { clip: rect(61px, 9999px, 85px, 0) } 60% { clip: rect(99px, 9999px, 114px, 0) } 70% { clip: rect(34px, 9999px, 115px, 0) } 80% { clip: rect(98px, 9999px, 129px, 0) } 90% { clip: rect(43px, 9999px, 96px, 0) } 100% { clip: rect(82px, 9999px, 64px, 0) }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 119px, 0) } 10% { clip: rect(66px, 9999px, 115px, 0) } 20% { clip: rect(117px, 9999px, 114px, 0) } 30% { clip: rect(40px, 9999px, 96px, 0) } 40% { clip: rect(75px, 9999px, 54px, 0) } 50% { clip: rect(58px, 9999px, 98px, 0) } 60% { clip: rect(23px, 9999px, 119px, 0) } 70% { clip: rect(33px, 9999px, 59px, 0) } 80% { clip: rect(13px, 9999px, 55px, 0) } 90% { clip: rect(73px, 9999px, 131px, 0) } 100% { clip: rect(1px, 9999px, 83px, 0) }
+        }
+        .terminal-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.5);
+        }
+        .success-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1 }
+            50% { opacity: 0.5 }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-green-400 h-full flex flex-col">
+    <div id="vanta-bg" class="fixed inset-0 z-0"></div>
+    <div class="relative z-10 flex flex-col min-h-screen">
+        <header class="border-b border-gray-800 py-4 px-6">
+            <div class="flex justify-between items-center">
+                <h1 class="glitch text-xl font-bold" data-text="CYBERLOCK_0.1.3">CYBERLOCK_0.1.3</h1>
+                <div class="flex space-x-4">
+                    <button id="soundToggle" class="text-green-400 hover:text-green-300 transition">
+                        <i data-feather="volume-2"></i>
+                    </button>
+                    <button id="hintToggle" class="text-green-400 hover:text-green-300 transition">
+                        <i data-feather="help-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow flex flex-col items-center justify-center p-6">
+            <div class="w-full max-w-3xl bg-gray-800 bg-opacity-70 backdrop-blur-sm rounded-lg border border-gray-700 p-6 shadow-xl">
+                <div id="challengeContent">
+                    <div id="terminalOutput" class="h-64 overflow-y-auto mb-4 font-mono text-sm">
+                        <p class="text-green-400">> Initializing system...</p>
+                        <p class="text-green-400">> Loading security protocols...</p>
+                        <p class="text-green-400">> Establishing secure connection...</p>
+                        <p class="text-green-400">> Welcome to CyberLock v0.1.3</p>
+                        <p class="text-green-400">> To proceed, you must authenticate</p>
+                        <p class="text-green-400">> Who was the world's most famous hacker before his reform?</p>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <span class="text-green-400 mr-2">> </span>
+                        <input id="terminalInput" type="text" class="terminal-input bg-transparent text-green-400 flex-grow font-mono" autocomplete="off" spellcheck="false" placeholder="Enter authentication key...">
+                    </div>
+                </div>
+
+                <div id="successMessage" class="hidden text-center py-8">
+                    <div class="success-pulse inline-block mb-4">
+                        <i data-feather="lock" class="w-16 h-16 text-green-400"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-green-400 mb-2">ACCESS GRANTED</h2>
+                    <p class="text-gray-300">System unlocked. Welcome, Kevin Mitnick.</p>
+                    <div id="flagContainer" class="text-gray-400 text-sm mt-4"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="border-t border-gray-800 py-4 px-6 text-center text-gray-500 text-sm">
+            <p>CYBERLOCK SECURITY SIMULATION © 2023 | ALL SYSTEMS MONITORED</p>
+        </footer>
+    </div>
+
+    <audio id="keySound" src="https://assets.mixkit.co/sfx/preview/mixkit-quick-jump-arcade-game-239.mp3" preload="auto"></audio>
+    <audio id="errorSound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-retro-game-over-213.mp3" preload="auto"></audio>
+    <audio id="successSound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" preload="auto"></audio>
+    <audio id="ambientSound" src="https://assets.mixkit.co/sfx/preview/mixkit-sci-fi-ambience-285.mp3" loop preload="auto"></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            VANTA.NET({
+                el: "#vanta-bg",
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                scale: 1.00,
+                scaleMobile: 1.00,
+                color: 0x4ade80,
+                backgroundColor: 0x111827,
+                points: 12.00,
+                maxDistance: 22.00,
+                spacing: 18.00
+            });
+
+            const keySound = document.getElementById('keySound');
+            const errorSound = document.getElementById('errorSound');
+            const successSound = document.getElementById('successSound');
+            const ambientSound = document.getElementById('ambientSound');
+            let soundEnabled = true;
+
+            const playSound = audio => {
+                if (!soundEnabled) return;
+                try {
+                    const playback = audio.play();
+                    if (playback !== undefined) playback.catch(() => {});
+                } catch {}
+            };
+            
+            ambientSound.volume = 0.3;
+
+            const playAmbientSound = () => {
+                if (soundEnabled && ambientSound.paused) {
+                    const promise = ambientSound.play();
+                    if (promise !== undefined) {
+                        promise.catch(error => {
+                            console.warn("Ambient sound autoplay was prevented by the browser.");
+                        });
+                    }
+                }
+            };
+            document.body.addEventListener('click', playAmbientSound, { once: true });
+
+
+            document.getElementById('soundToggle').addEventListener('click', function() {
+                soundEnabled = !soundEnabled;
+                this.innerHTML = soundEnabled ? '<i data-feather="volume-2"></i>' : '<i data-feather="volume-x"></i>';
+                if (soundEnabled) {
+                    playAmbientSound();
+                } else {
+                    ambientSound.pause();
+                }
+                feather.replace();
+            });
+
+            document.getElementById('hintToggle').addEventListener('click', function() {
+                playSound(keySound);
+                addTerminalOutput("> Hint: The answer to the question can be found on another page.", "text-yellow-400");
+            });
+
+            const terminalInput = document.getElementById('terminalInput');
+            const terminalOutput = document.getElementById('terminalOutput');
+            const challengeContent = document.getElementById('challengeContent');
+            const successMessage = document.getElementById('successMessage');
+            const flagContainer = document.getElementById('flagContainer');
+
+            function addTerminalOutput(text, colorClass = "text-green-400") {
+                const p = document.createElement('p');
+                p.className = `${colorClass} mb-1`;
+                p.textContent = `> ${text}`;
+                terminalOutput.appendChild(p);
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+
+            terminalInput.addEventListener('keydown', async function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const input = this.value.trim();
+                    this.value = '';
+
+                    try {
+                        const response = await fetch('/api/authenticate', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name: input })
+                        });
+                        const result = await response.json();
+
+                        if (!response.ok) {
+                            addTerminalOutput(result.error || 'Authentication failed.', 'text-red-400');
+                            playSound(errorSound);
+                            return;
+                        }
+
+                        playSound(successSound);
+                        challengeContent.classList.add('hidden');
+                        successMessage.classList.remove('hidden');
+                        const label = document.createElement('p');
+                        label.className = 'text-gray-300';
+                        label.textContent = 'Flag:';
+                        const flag = document.createElement('p');
+                        flag.className = 'mt-2 text-lg text-yellow-300 bg-gray-900 p-2 rounded font-bold tracking-widest';
+                        flag.textContent = result.flag;
+                        flagContainer.replaceChildren(label, flag);
+                        updateProgress('challenge7');
+
+                        anime({
+                            targets: '.success-pulse',
+                            scale: [1, 1.2, 1],
+                            duration: 2000,
+                            loop: true,
+                            easing: 'easeInOutSine'
+                        });
+                        addTerminalOutput("Authentication successful! Welcome back, Kevin.", "text-green-400");
+                    } catch (error) {
+                        addTerminalOutput('Unable to reach the authentication service.', 'text-red-400');
+                    }
+
+                    if (this.value) this.value = '';
+                    if (!successMessage.classList.contains('hidden')) return;
+                    if (input) {
+                        anime({
+                            targets: terminalInput,
+                            translateX: [0, -10, 10, -10, 10, 0],
+                            duration: 500,
+                            easing: 'easeInOutSine'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
+
