@@ -1,5 +1,19 @@
-// Track completed challenges
-let completedChallenges = JSON.parse(localStorage.getItem('completedChallenges')) || [];
+const challengeIds = [
+    'challenge1', 'challenge2', 'challenge3', 'challenge4',
+    'challenge5', 'challenge6', 'challenge7'
+];
+
+function loadCompletedChallenges() {
+    try {
+        const stored = JSON.parse(localStorage.getItem('completedChallenges') || '[]');
+        if (!Array.isArray(stored)) return [];
+        return [...new Set(stored.filter(challenge => challengeIds.includes(challenge)))];
+    } catch {
+        return [];
+    }
+}
+
+let completedChallenges = loadCompletedChallenges();
 
 
 // Function to check flags
@@ -31,7 +45,7 @@ function updateCompletedChallenges() {
     const progressText = document.getElementById('progress-text');
     
     if (progressBar && progressText) {
-        const totalChallenges = 7;
+        const totalChallenges = challengeIds.length;
         const completedCount = Math.min(completedChallenges.length, totalChallenges);
         const progressPercentage = (completedCount / totalChallenges) * 100;
         
@@ -41,7 +55,9 @@ function updateCompletedChallenges() {
         // Add completion effects when all challenges are completed
         if (completedCount === totalChallenges) {
             progressBar.classList.add('animate-pulse');
-            showNotification('success', '🎉 Congratulations! You\'ve completed all challenges!');
+            if (typeof showNotification === 'function') {
+                showNotification('success', '🎉 Congratulations! You\'ve completed all challenges!');
+            }
         }
     }
 }
@@ -53,9 +69,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Update progress when a challenge is completed
 function updateProgress(challenge) {
-    if (!completedChallenges.includes(challenge)) {
+    if (challengeIds.includes(challenge) && !completedChallenges.includes(challenge)) {
         completedChallenges.push(challenge);
-        localStorage.setItem('completedChallenges', JSON.stringify(completedChallenges));
+        try {
+            localStorage.setItem('completedChallenges', JSON.stringify(completedChallenges));
+        } catch {
+            // Keep the current page's progress visible if storage is unavailable.
+        }
         updateCompletedChallenges();
     }
 }

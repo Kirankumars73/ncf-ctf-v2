@@ -57,6 +57,18 @@ class ChallengeEndpointTests(unittest.TestCase):
 
         self.assertIn('href="ctf%20g/index.html"', page)
 
+    def test_challenge_seven_reports_completion_to_shared_tracker(self):
+        base_url = f"http://127.0.0.1:{self.server.server_port}"
+        with urlopen(f"{base_url}/ctf%20g/last.html") as response:
+            page = response.read().decode("utf-8")
+        with urlopen(f"{base_url}/js/main.js") as response:
+            tracker = response.read().decode("utf-8")
+
+        self.assertIn('<script src="../js/main.js"></script>', page)
+        self.assertIn("updateProgress('challenge7')", page)
+        self.assertIn("'challenge7'", tracker)
+        self.assertNotIn("TEST_FLAG", tracker)
+
     def test_python_sources_are_not_served(self):
         try:
             urlopen(f"http://127.0.0.1:{self.server.server_port}/ctf%20g/app_server.py")
