@@ -86,6 +86,7 @@ class ChallengeEndpointTests(unittest.TestCase):
             tracker = response.read().decode("utf-8")
 
         self.assertIn('href="flag.html"', business_page)
+        self.assertIn('<details id="flag-entry"', flag_page)
         self.assertIn('id="flag-input"', flag_page)
         self.assertIn("checkFlag('challenge7'", flag_page)
         self.assertIn("updateProgress('challenge7')", flag_page)
