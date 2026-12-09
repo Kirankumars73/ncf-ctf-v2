@@ -17,8 +17,9 @@ function submitFlag(challenge) {
     `;
 
     // Simulate network delay
-    setTimeout(() => {
-        if (checkFlag(challenge, flag)) {
+    setTimeout(async () => {
+        const isCorrect = await checkFlag(challenge, flag);
+        if (isCorrect) {
             showNotification('success', '🎉 Congratulations! You found the correct flag!');
             input.classList.add('success');
             input.disabled = true;
@@ -36,12 +37,15 @@ function submitFlag(challenge) {
             // Show completion message
             completionMessage.classList.remove('hidden');
             completionMessage.classList.add('animate-fadeIn');
-        } else {
+        } else if (isCorrect === false) {
             showNotification('error', '❌ That\'s not the correct flag. Keep trying!');
             input.classList.add('error');
             setTimeout(() => input.classList.remove('error'), 1000);
             
             // Reset button
+            button.disabled = false;
+            button.innerHTML = 'Submit Flag';
+        } else {
             button.disabled = false;
             button.innerHTML = 'Submit Flag';
         }

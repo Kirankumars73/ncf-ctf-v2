@@ -4,6 +4,8 @@ import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from flag_validation import verify_flag
+
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPECTED_NAME = os.environ.get("CTF_AUTH_NAME", "Kevin Mitnick")
@@ -40,7 +42,7 @@ class ChallengeHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if self.path != "/api/authenticate":
+        if self.path not in ("/api/authenticate", "/api/verify_flag"):
             self._send_json(404, {"error": "Not found."})
             return
 
@@ -61,6 +63,22 @@ class ChallengeHandler(SimpleHTTPRequestHandler):
             return
 
         name = payload.get("name") if isinstance(payload, dict) else None
+        if self.path == "/api/verify_flag":
+            challenge = payload.get("challenge") if isinstance(payload, dict) else None
+            flag = payload.get("flag") if isinstance(payload, dict) else None
+            if not isinstance(challenge, str) or not isinstance(flag, str):
+                self._send_json(400, {"error": "Invalid request."})
+                return
+
+            is_correct = verify_flag(challenge, flag)
+            if is_correct is None:
+                self._send_json(503, {"error": "Challenge flags are not configured."})
+            elif is_correct:
+                self._send_json(200, {"correct": True})
+            else:
+                self._send_json(401, {"correct": False})
+            return
+
         if not isinstance(name, str) or not hmac.compare_digest(
             name.strip().casefold(), EXPECTED_NAME.strip().casefold()
         ):

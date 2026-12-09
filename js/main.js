@@ -16,18 +16,21 @@ function loadCompletedChallenges() {
 let completedChallenges = loadCompletedChallenges();
 
 
-// Function to check flags
-function checkFlag(challenge, flag) {
-    const flags = {
-        'challenge1': 'NCF{1nsp3ct_3l3m3nt_pr0}',
-        'challenge2': 'NCF{c0ns0l3_m4st3r_2024}',
-        'challenge3': 'NCF{c00k13_m0nst3r}',
-        'challenge4': 'NCF{sweden}',
-        'challenge5': 'NCF{st3g0_m4st3r_2024}',
-        'challenge6': 'NCF{b4s64_d3c0d3r}'
-    };
-
-    return flags[challenge].toLowerCase() === flag.toLowerCase();
+async function checkFlag(challenge, flag) {
+    try {
+        const response = await fetch('/api/verify_flag', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ challenge, flag })
+        });
+        if (response.status === 401) return false;
+        if (!response.ok) throw new Error('Flag verification failed');
+        const result = await response.json();
+        return result.correct === true;
+    } catch {
+        showNotification('error', 'Unable to reach the flag verification service.');
+        return null;
+    }
 }
 
 // Update UI to show completed challenges and progress
