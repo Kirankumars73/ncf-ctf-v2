@@ -28,6 +28,16 @@ def load_challenge_flags():
 
 
 def verify_flag(challenge, submitted_flag):
+    if challenge == "challenge7":
+        expected_flag = os.environ.get("CTF_FLAG")
+        if not isinstance(submitted_flag, str):
+            return False
+        if not expected_flag:
+            return None
+        return hmac.compare_digest(
+            expected_flag.strip().casefold(), submitted_flag.strip().casefold()
+        )
+
     if challenge not in CHALLENGE_IDS or not isinstance(submitted_flag, str):
         return False
 

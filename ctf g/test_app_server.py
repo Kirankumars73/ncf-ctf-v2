@@ -74,15 +74,22 @@ class ChallengeEndpointTests(unittest.TestCase):
 
         self.assertIn('href="ctf%20g/index.html"', page)
 
-    def test_challenge_seven_reports_completion_to_shared_tracker(self):
+    def test_challenge_seven_flag_page_records_completion_after_submission(self):
         base_url = f"http://127.0.0.1:{self.server.server_port}"
+        with urlopen(f"{base_url}/ctf%20g/business.html") as response:
+            business_page = response.read().decode("utf-8")
+        with urlopen(f"{base_url}/ctf%20g/flag.html") as response:
+            flag_page = response.read().decode("utf-8")
         with urlopen(f"{base_url}/ctf%20g/last.html") as response:
-            page = response.read().decode("utf-8")
+            last_page = response.read().decode("utf-8")
         with urlopen(f"{base_url}/js/main.js") as response:
             tracker = response.read().decode("utf-8")
 
-        self.assertIn('<script src="../js/main.js"></script>', page)
-        self.assertIn("updateProgress('challenge7')", page)
+        self.assertIn('href="flag.html"', business_page)
+        self.assertIn('id="flag-input"', flag_page)
+        self.assertIn("checkFlag('challenge7'", flag_page)
+        self.assertIn("updateProgress('challenge7')", flag_page)
+        self.assertNotIn("updateProgress('challenge7')", last_page)
         self.assertIn("'challenge7'", tracker)
         self.assertNotIn("TEST_FLAG", tracker)
 
@@ -139,6 +146,20 @@ class ChallengeEndpointTests(unittest.TestCase):
     @patch.dict(os.environ, {"CHALLENGE_FLAGS": TEST_CHALLENGE_FLAGS_JSON})
     def test_local_verifier_rejects_wrong_flag(self):
         status, payload = self.post_flag("challenge1", "wrong")
+
+        self.assertEqual(status, 401)
+        self.assertEqual(payload, {"correct": False})
+
+    @patch.dict(os.environ, {"CTF_FLAG": "TEST_FLAG_7"})
+    def test_local_verifier_accepts_challenge_seven_flag(self):
+        status, payload = self.post_flag("challenge7", "TEST_FLAG_7")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(payload, {"correct": True})
+
+    @patch.dict(os.environ, {"CTF_FLAG": "TEST_FLAG_7"})
+    def test_local_verifier_rejects_wrong_challenge_seven_flag(self):
+        status, payload = self.post_flag("challenge7", "wrong")
 
         self.assertEqual(status, 401)
         self.assertEqual(payload, {"correct": False})
@@ -248,6 +269,13 @@ class VercelFlagVerificationTests(unittest.TestCase):
 
         self.assertEqual(status, 401)
         self.assertEqual(payload, {"correct": False})
+
+    @patch.dict(os.environ, {"CTF_FLAG": "TEST_FLAG_7"})
+    def test_vercel_function_accepts_challenge_seven_flag(self):
+        status, payload = self.post_flag("challenge7", "TEST_FLAG_7")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(payload, {"correct": True})
 
     @patch.dict(os.environ, {}, clear=True)
     def test_vercel_function_requires_challenge_flags(self):

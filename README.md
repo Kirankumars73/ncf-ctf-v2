@@ -15,10 +15,11 @@ python3 'ctf g/app_server.py'
 ```
 
 Then open `http://127.0.0.1:8000`. Challenge 7 starts at the CyberSeek landing
-page and follows its linked pages to the final CyberLock authentication. The
-server binds to localhost by default and serves both sites under one origin, so
-completion is recorded in the same browser progress tracker. Set `PORT` to
-change the port or `CTF_HOST` to change the bind address.
+page; the `© 2023 Kiran` link opens the flag submission page. The flag is
+verified against `CTF_FLAG` on the server, and completion is recorded only
+after a correct submission. The server binds to localhost by default and serves
+both sites under one origin, so progress uses the shared browser tracker. Set
+`PORT` to change the port or `CTF_HOST` to change the bind address.
 
 ## Deploy to Vercel
 
@@ -29,7 +30,8 @@ test preview deployments), then deploy or redeploy the project. Do not put the
 real flag in a tracked file. The optional `CTF_AUTH_NAME` variable changes the
 expected Challenge 7 answer; it defaults to `Kevin Mitnick`.
 
-Challenges 1-6 are checked by `/api/verify_flag`. Add a second **Secret** named
+Challenges 1-7 are checked by `/api/verify_flag`; Challenge 7 uses the
+`CTF_FLAG` value. Add a second **Secret** named
 `CHALLENGE_FLAGS` containing a JSON object with one answer per challenge, for
 example this format with your actual values filled in:
 
@@ -42,7 +44,7 @@ the corresponding challenges to work. The answers are no longer in the shared
 `main.js`; keep the JSON value in Vercel's Secret field, not in this repository.
 
 The CyberLock page at `/ctf%20g/last.html` submits to the same-origin
-`/api/authenticate` endpoint. Challenges 1-6 submit to `/api/verify_flag`. If a
+`/api/authenticate` endpoint. All flag submissions use `/api/verify_flag`. If a
 function returns 404, check that the
 Vercel project's Root Directory is the repository root and that the deployment
 includes the `api/` directory.

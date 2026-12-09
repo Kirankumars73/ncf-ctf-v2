@@ -80,8 +80,22 @@
                     <p class="text-sm">DEEP_SCAN</p>
                 </div>
             </div>
-            <div class="text-center p-4 border border-dashed border-green-400 rounded opacity-70">
+            <div class="text-center p-4 border border-dashed border-green-400 rounded opacity-70 mb-6">
                 <p class="typing-effect text-xs">The cipher reveals itself to those who listen...</p>
+            </div>
+            <form id="flag-form" class="flex flex-col sm:flex-row gap-3" autocomplete="off">
+                <label class="sr-only" for="flag-input">Challenge 7 flag</label>
+                <input id="flag-input" name="flag" type="text" required spellcheck="false"
+                    class="min-w-0 flex-1 rounded border border-green-500 bg-black px-4 py-3 text-green-200 placeholder-green-700 focus:outline-none focus:ring-2 focus:ring-green-400"
+                    placeholder="Enter the flag">
+                <button type="submit" class="rounded border border-green-400 px-5 py-3 font-bold text-green-300 hover:bg-green-400 hover:text-black focus:outline-none focus:ring-2 focus:ring-green-200">
+                    Verify flag
+                </button>
+            </form>
+            <p id="flag-status" class="mt-4 min-h-6 text-center" role="status" aria-live="polite"></p>
+            <div id="flag-success" class="hidden text-center border border-green-400 rounded p-5" role="status">
+                <h2 class="text-2xl font-bold text-green-300">CHALLENGE_COMPLETE</h2>
+                <p class="mt-2 text-green-200">Flag accepted. Challenge 7 unlocked.</p>
             </div>
 </div>
     </div>
@@ -92,6 +106,34 @@
 
     <script>
         feather.replace();
+        const flagForm = document.getElementById('flag-form');
+        const flagInput = document.getElementById('flag-input');
+        const flagStatus = document.getElementById('flag-status');
+        const flagSuccess = document.getElementById('flag-success');
+        flagForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            flagStatus.textContent = 'Checking flag...';
+            flagStatus.className = 'mt-4 min-h-6 text-center text-green-300';
+            let isCorrect;
+            try {
+                isCorrect = await checkFlag('challenge7', flagInput.value);
+            } catch {
+                isCorrect = null;
+            }
+            if (isCorrect === true) {
+                updateProgress('challenge7');
+                flagForm.classList.add('hidden');
+                flagStatus.classList.add('hidden');
+                flagSuccess.classList.remove('hidden');
+            } else if (isCorrect === false) {
+                flagStatus.textContent = 'Incorrect flag. Try again.';
+                flagStatus.className = 'mt-4 min-h-6 text-center text-red-300';
+                flagInput.focus();
+            } else {
+                flagStatus.textContent = 'Flag verification is unavailable. Try again later.';
+                flagStatus.className = 'mt-4 min-h-6 text-center text-yellow-300';
+            }
+        });
         document.getElementById('system-time').textContent = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
         
         // Initialize Vanta.js background
@@ -141,5 +183,6 @@
             });
         });
     </script>
+    <script src="../js/main.js"></script>
 </body>
 </html>
