@@ -1,13 +1,21 @@
+import importlib.util
 import json
 import os
 import threading
 import unittest
+from pathlib import Path
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from unittest.mock import patch
 
 from app_server import ChallengeHandler
+
+
+API_PATH = Path(__file__).resolve().parents[1] / "api" / "authenticate.py"
+API_SPEC = importlib.util.spec_from_file_location("vercel_authenticate", API_PATH)
+vercel_authenticate = importlib.util.module_from_spec(API_SPEC)
+API_SPEC.loader.exec_module(vercel_authenticate)
 
 
 class ChallengeEndpointTests(unittest.TestCase):
@@ -97,6 +105,51 @@ class ChallengeEndpointTests(unittest.TestCase):
         status, payload = self.post_name("Kevin Mitnick")
 
         self.assertEqual(status, 503)
+        self.assertNotIn("flag", payload)
+
+
+class VercelFunctionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), vercel_authenticate.handler)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.url = f"http://127.0.0.1:{cls.server.server_port}/api/authenticate"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join()
+
+    def post_name(self, name):
+        request = Request(
+            self.url,
+            data=json.dumps({"name": name}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            response = urlopen(request)
+        except HTTPError as error:
+            response = error
+        status = response.status
+        payload = json.loads(response.read())
+        response.close()
+        return status, payload
+
+    @patch.dict(os.environ, {"CTF_FLAG": "TEST_FLAG"})
+    def test_correct_name_receives_flag(self):
+        status, payload = self.post_name("Kevin Mitnick")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(payload, {"flag": "TEST_FLAG"})
+
+    @patch.dict(os.environ, {"CTF_FLAG": "TEST_FLAG"})
+    def test_wrong_name_is_denied_without_flag(self):
+        status, payload = self.post_name("wrong answer")
+
+        self.assertEqual(status, 401)
         self.assertNotIn("flag", payload)
 
 

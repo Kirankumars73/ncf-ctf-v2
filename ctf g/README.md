@@ -19,5 +19,8 @@ static-integration tests from this directory with:
 python3 -m unittest -v test_app_server.py
 ```
 
-The server binds to localhost by default. This is a small CTF challenge server,
-not a general-purpose production authentication system.
+For Vercel deployment, see the project-root README. Vercel uses
+`api/authenticate.py` for `/api/authenticate`; set `CTF_FLAG` in the Vercel
+project's environment variables and redeploy. The local HTTP server binds to
+localhost by default. This is a small CTF challenge server, not a general-
+purpose production authentication system.
