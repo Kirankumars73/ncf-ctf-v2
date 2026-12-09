@@ -1,7 +1,8 @@
 # NCF CTF
 
-Seven browser-based challenges are available from the project hub. Challenges
-1-6 are static; Challenge 7 uses a small Python server to issue its flag.
+Seven browser-based challenges are available from the project hub. Flag
+submissions are verified server-side; Challenge 7 also receives its flag from
+the server after authentication.
 
 ## Run
 
@@ -28,8 +29,21 @@ test preview deployments), then deploy or redeploy the project. Do not put the
 real flag in a tracked file. The optional `CTF_AUTH_NAME` variable changes the
 expected Challenge 7 answer; it defaults to `Kevin Mitnick`.
 
+Challenges 1-6 are checked by `/api/verify_flag`. Add a second **Secret** named
+`CHALLENGE_FLAGS` containing a JSON object with one answer per challenge, for
+example this format with your actual values filled in:
+
+```json
+{"challenge1":"<answer 1>","challenge2":"<answer 2>","challenge3":"<answer 3>","challenge4":"<answer 4>","challenge5":"<answer 5>","challenge6":"<answer 6>"}
+```
+
+Set both `CTF_FLAG` and `CHALLENGE_FLAGS` for each environment where you want
+the corresponding challenges to work. The answers are no longer in the shared
+`main.js`; keep the JSON value in Vercel's Secret field, not in this repository.
+
 The CyberLock page at `/ctf%20g/last.html` submits to the same-origin
-`/api/authenticate` endpoint. If the function returns 404, check that the
+`/api/authenticate` endpoint. Challenges 1-6 submit to `/api/verify_flag`. If a
+function returns 404, check that the
 Vercel project's Root Directory is the repository root and that the deployment
 includes the `api/` directory.
 
@@ -39,3 +53,6 @@ includes the `api/` directory.
 cd 'ctf g'
 python3 -m unittest -v test_app_server.py
 ```
+
+For local use of Challenges 1-6, set `CHALLENGE_FLAGS` to the same JSON object
+in the shell before starting `app_server.py`.

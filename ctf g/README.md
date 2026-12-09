@@ -20,7 +20,8 @@ python3 -m unittest -v test_app_server.py
 ```
 
 For Vercel deployment, see the project-root README. Vercel uses
-`api/authenticate.py` for `/api/authenticate`; set `CTF_FLAG` in the Vercel
-project's environment variables and redeploy. The local HTTP server binds to
-localhost by default. This is a small CTF challenge server, not a general-
-purpose production authentication system.
+`api/authenticate.py` for `/api/authenticate` and `api/verify_flag.py` for
+Challenges 1-6. Configure `CTF_FLAG` and the JSON `CHALLENGE_FLAGS` object as
+Vercel Secrets, then redeploy. The local HTTP server binds to localhost by
+default. This is a small CTF challenge server, not a general-purpose production
+authentication system.
